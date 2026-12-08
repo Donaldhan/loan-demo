@@ -44,6 +44,11 @@ public class ReconciliationController {
         this.businessClock = businessClock;
     }
 
+    /**
+     * 触发指定类型对账
+     * @param request
+     * @return
+     */
     @PostMapping("/tasks")
     public ReconciliationTask run(@RequestBody RunReconciliationRequest request) {
         String currency = request.currency() == null ? Currencies.PHP : request.currency();
@@ -51,6 +56,12 @@ public class ReconciliationController {
         return reconciliationService.run(request.type(), businessDate, currency);
     }
 
+    /**
+     * 触发四类对账
+     * @param businessDate
+     * @param currency
+     * @return
+     */
     @PostMapping("/tasks/run-all")
     public List<ReconciliationTask> runAll(
             @RequestParam(required = false)
@@ -76,6 +87,11 @@ public class ReconciliationController {
         return recordRepository.findByTaskId(taskId);
     }
 
+    /**
+     * 重跑并复核
+     * @param taskId
+     * @return
+     */
     @PostMapping("/tasks/{taskId}/rerun")
     public ReconciliationTask rerun(@PathVariable String taskId) {
         return reconciliationService.rerun(taskId);
