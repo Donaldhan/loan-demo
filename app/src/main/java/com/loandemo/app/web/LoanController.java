@@ -72,11 +72,21 @@ public class LoanController {
         return repaymentUseCase.repay(loanId, amountMinor);
     }
 
+    /**
+     * 按日计提利息
+     * @param loanId
+     * @return
+     */
     @PostMapping("/{loanId}/interest-accruals")
     public InterestAccrual accrue(@PathVariable String loanId) {
         return interestAccrualUseCase.accrue(loanId);
     }
 
+    /**
+     * 刷新逾期与催收案件
+     * @param loanId
+     * @return
+     */
     @PostMapping("/{loanId}/refresh-overdue")
     public OverdueInfo refreshOverdue(@PathVariable String loanId) {
         return collectionUseCase.refresh(loanId);

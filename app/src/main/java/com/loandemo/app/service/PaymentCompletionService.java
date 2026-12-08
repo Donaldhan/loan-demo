@@ -54,6 +54,10 @@ public class PaymentCompletionService {
         }
     }
 
+    /**
+     * 贷款发完完成
+     * @param payment
+     */
     private void completeDisbursement(PaymentOrder payment) {
         String loanId = payment.getLoanId() != null ? payment.getLoanId() : payment.getBizId();
         Loan loan = loanService.require(loanId);
