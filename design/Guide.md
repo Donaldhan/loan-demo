@@ -6,11 +6,23 @@
 1. 借贷：com.loandemo.app.web.LoanController.apply
 2. 计息：com.loandemo.app.web.LoanController.accrue
 3. 还款：com.loandemo.app.web.LoanController.repay
+4. 对账
 
 
-[](/README.md)
-[](./借贷及还款产生的实际资金流.md)  
-[](./借贷及还款对账产生的实际业务db数据.md)
+[README](/README.md)   
+[信贷系统整体设计](./信贷系统整体设计.md)   
+[信贷对账](./信贷对账.md)   
+[schema-model](/app/src/main/resources/db/schema-model.sql)   
+[借贷及还款产生的实际资金流](./借贷及还款产生的实际资金流.md)    
+[借贷及还款对账产生的实际业务db数据](./借贷及还款对账产生的实际业务db数据.md)
+
+## 借贷模型实例
+[借贷模型](./table/借贷模型.md)
+
+# 验证脚本
+[验证脚本](/app/src/main/resources/test-script.md)
+
+dbeaver 连接h2时，必须命令行连接，产生data/loandb.lock.db文件，在使用dbeaver连接；
 
 
 
@@ -53,13 +65,9 @@ com.loandemo.app.reconciliation.ReconciliationRepairAdapter
 
 
 ## 冲正
-
-[//]: # (TODO)
+[](./冲销一笔已经入账的账务交易.md)
 com.loandemo.ledger.LedgerService.reverse
 
-## 总账对账
-
-[//]: # (TODO)
 ## 重跑任务
 重跑：重新采集并匹配；若本次无差异，则关闭原任务。
 com.loandemo.app.web.ReconciliationController.rerun
